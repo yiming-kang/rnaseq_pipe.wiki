@@ -8,7 +8,7 @@ This RNA-seq analysis pipeline is designed for processing data generated from (T
 
 #### User Manual
 
-1. #### [System requirement](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Requirement)
-2. #### [Packages and genomic files setup](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Setup)
-3. #### [Module usage](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Usage)
-4. #### [File description](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Files)
+1. #### [System Requirement](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Requirement)
+2. #### [Setup Guide](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Setup)
+3. #### [Module Usage](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Usage)
+4. #### [File Description](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Files)
