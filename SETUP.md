@@ -42,7 +42,7 @@
 	```
 
 
-6. **[Optional]** #### Build IGV genome file for automated IGV snapshot 
+6. **[Optional]** Build IGV genome file for automated IGV snapshot 
 	
 	1. On your local computer, make a directory `$HOME/igv/<genome>`, and put in genome sequence (`.fasta`) and gene annotation (`.gtf/gff`).
 	2. Open IGV app, go to Genomes > Create .genome File, load the files as instructed, and save output at `$HOME/igv/genomes/`.
