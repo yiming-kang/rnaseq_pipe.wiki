@@ -1,5 +1,3 @@
-### USAGE
-
 1. #### Data preparation and pre-alignment QC
 	
 	1. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link or copy the reads files to it. Both zipped `*.gz` or unzipped fastq reads files are acceptable.
