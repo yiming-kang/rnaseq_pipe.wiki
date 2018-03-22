@@ -2,6 +2,8 @@ This RNA-seq analysis pipeline is designed for processing data generated from ge
 
 ![RNA-seq Pipeline](https://github.com/yiming-kang/crypto_pipe.dev/blob/master/pipeline_illustration.png)
 
+***
+
 1. ### [REQUIREMENT](https://github.com/yiming-kang/crypto_pipe.dev/wiki/REQUIREMENT)
 2. ### [SETUP](https://github.com/yiming-kang/crypto_pipe.dev/wiki/SETUP)
 3. ### [USAGE](https://github.com/yiming-kang/crypto_pipe.dev/wiki/USAGE)
