@@ -1,5 +1,3 @@
-### FILES
-
 1. #### Metadata files
 	
 	Each metadata file contains experimental and sequencing information about each sample. 
