@@ -1,5 +1,3 @@
-### REQUIREMENT
-
 This pipeline uses SLURM workload manager to streamline the RNAseq analysis. The following tools/modules/packages are required and tested on the respective versions:
 
 	SLURM v17.02.6
