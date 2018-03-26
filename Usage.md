@@ -6,9 +6,9 @@
 
 	```
 	ml pandas/0.20.3
-	python tools/prepare_samples.py -g <group#> -s metadata/sample_summary.xlsx \ 
-			-m metadata/<metadata>.xlsx  -d reports/design_table.group_<group#>.xlsx \ 
-			-w <wildtype>
+	python tools/prepare_samples.py -s metadata/sample_summary.xlsx \ 
+		-m metadata/<metadata>.xlsx -g <group#> -w <wildtype> \ 
+		-d reports/design_table.group_<group#>.xlsx
 	```
 
 2. #### Reads alignment and gene expression quantification
@@ -17,8 +17,9 @@
 	
 	```
 	python tools/build_reads_processing.py -s metadata/sample_summary.xlsx \
-			-g <group#> -l <gene_list> -i <genome>.nix -r <gene_annotation>.gtf \
-			-o job_scripts/<readsproc_job>.sbatch --mail_user <email_address>
+		-g <group#> -l <gene_list> -i <genome>.nix \ 
+		-r <gene_annotation>.gtf -o job_scripts/<readsproc_job>.sbatch\
+		--mail_user <email_address>
 	sbatch job_scripts/<readsproc_job>.sbatch
 	```
 
@@ -27,10 +28,12 @@
 	This module builds count matrix of gene expression levels for your analysis group, and uses DESeq2 normalization method to estimate size factor of each sample, then normalizes the count matrix. 
 	
 	```
-	python tools/prepDE.py -i job_scripts/lookup_files/group_<group#>.expr.txt -l <read_length> \
-		-g expression/stringtie_count_matrix/count_matrix.group_<group#>.csv
+	python tools/prepDE.py -i job_scripts/lookup_files/group_<group#>.expr.txt \
+		-g expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
+		-l <read_length>
 	ml R/3.2.1
-	Rscript tools/normalize_counts.r -i expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
+	Rscript tools/normalize_counts.r \
+		-i expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
 		-o expression/stringtie_count_matrix/normalized_count_matrix.group_<group#>.csv
 	```
 
@@ -41,9 +44,9 @@
 		The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be tab delimited, if more than one marker is used.
 	
 	```
-	python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <group#> -l <gene_list> \
-			-r <max_replicate_#> -w <wildtype> -m <marker_genes> \
-			-o reports/sample_quality.group_<group#>.xlsx
+	python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <group#> \
+		-r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> \
+		-o reports/sample_quality.group_<group#>.xlsx
 	```
 
 	**[Important]** Proceed to the following steps ii and iii as needed, or jump to step iv.
@@ -55,8 +58,8 @@
 	```
 	ml pysam/0.11.0
 	python tools/build_igv_snapshot.py -q reports/sample_quality.group_<group#>.xlsx \
-			-g <gene_annotation>.gtf -gm <genome> -w <wildtype> \
-			-o reports/inefficient_mutation.group_<group#>/
+		-g <gene_annotation>.gtf -gm <genome> -w <wildtype> \
+		-o reports/inefficient_mutation.group_<group#>/
 	sbatch job_scripts/igv_snapshot.sbatch
 	```
 
@@ -67,7 +70,7 @@
 	```
 	ml R/3.2.1
 	Rscript tools/make_saturation_curve.r -i <count_matrix>.csv \
-			-k 0 -o reports/saturation_curves.group_<group#>/
+		-k 0 -o reports/saturation_curves.group_<group#>/
 	```
 
 	4. #### Manually audit sample quality
@@ -77,8 +80,8 @@
 	5. #### Update audit of sample summary
 
 	```
-	python tools/update_audit.py -g <group#> -q reports/sample_quality.group_<group#>.xlsx\
-		-s metadata/sample_summary.xlsx 
+	python tools/update_audit.py -q reports/sample_quality.group_<group#>.xlsx \
+		-g <group#> -s metadata/sample_summary.xlsx 
 	```
 
 5. #### Differential expression  
