@@ -26,7 +26,7 @@
 
 4. #### Install Python packages
 	
-	If not available, install `pandas`, `pysam`, `pyyaml`, `openpyxl` and `xlrd` as user (the former two are available on HTCF).
+	If not available, install `pandas`, `pysam`, `pyyaml`, `openpyxl` and `xlrd` as user (the first two are available on HTCF).
 
 	```
 	pip install --user <package_name>
