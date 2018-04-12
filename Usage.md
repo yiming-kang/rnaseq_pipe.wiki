@@ -29,7 +29,7 @@
 	
 	```
 	python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<group#>.expr.txt \
-	-o expression/htseq_count_matrix/count_matrxi.group_<group#>.csv -g H99/gids
+		-o expression/htseq_count_matrix/count_matrxi.group_<group#>.csv -g H99/gids
 	ml R/3.2.1
 	Rscript tools/normalize_counts.r \
 		-i expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
