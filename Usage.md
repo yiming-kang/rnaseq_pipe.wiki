@@ -28,9 +28,6 @@
 	This module builds count matrix of gene expression levels for your analysis group, and uses DESeq2 normalization method to estimate size factor of each sample, then normalizes the count matrix. 
 	
 	```
-	python tools/prepDE.py -i job_scripts/lookup_files/group_<group#>.expr.txt \
-		-g expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
-		-l <read_length>
 	python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<group#>.expr.txt \
 	-o expression/htseq_count_matrix/count_matrxi.group_<group#>.csv -g H99/gids
 	ml R/3.2.1
