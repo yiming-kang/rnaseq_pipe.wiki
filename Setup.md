@@ -20,7 +20,7 @@
 3. #### Make empty direcotries
 
 	```
-	mkdir -p {alignment/{novoalign},expression/{stringtie,stringtie_count_matrix},diffexpr/{deseq2,edger},job_scripts/{lookup_files},log,reports,sequence}
+	mkdir -p {alignment/{novoalign},expression/{htseq,htseq_count_matrix},diffexpr/{deseq2,edger},job_scripts/{lookup_files},log,reports,sequence}
 	```
 
 4. #### Install Python packages
