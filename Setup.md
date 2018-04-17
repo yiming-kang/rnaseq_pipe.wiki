@@ -1,12 +1,11 @@
 1. #### Get ready genome refnereces
 	
-	Obtain genome (`.fasta`) and gene annotation (`.gtf` or `.gff`) for your strain of interest. For example, `H99.zip` contains the followings for C. neoformans (strain H99):
+	Obtain genome (`.fasta` or `.fa`), gene annotation (`.gtf` or `.gff`), and list of genes IDs (`gids`) for your strain of interest. For example, `H99.zip` contains the followings for C. neoformans (strain H99):
 
 	```
 	├── crNeoH99.fasta
 	├── crNeoH99.gtf
-	├── gids
-	└── H99_GENOME_SUMMARY
+	└── gids
 	```
 
 2. #### Build index for the reference genome
