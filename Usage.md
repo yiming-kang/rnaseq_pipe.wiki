@@ -31,8 +31,8 @@
 		-o expression/htseq_count_matrix/count_matrix.group_<group#>.csv -g H99/gids
 	ml R/3.2.1
 	Rscript tools/normalize_counts.r \
-		-i expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
-		-o expression/stringtie_count_matrix/normalized_count_matrix.group_<group#>.csv
+		-i expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv \
+		-o expression/htseq_count_matrix/normalized_cds_count_matrix.group_<group#>.csv
 	```
 
 4. #### Quality assessment
@@ -91,7 +91,7 @@
 	Rscript tools/run_DE.r -m <de_module> \ 
 		-d reports/design_table.group_<group#>.xlsx \
 		-q reports/sample_quality.group_<group#>.xlsx \
-		-c expression/stringtie_count_matrix/count_matrix.group_<group#>.csv \
+		-c expression/htseq_count_matrix/exon_count_matrix.group_<group#>.csv \
 		-o diffexpr/<de_module>/group_<group#>/
 	```
 
