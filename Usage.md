@@ -19,7 +19,7 @@
 	python tools/build_reads_processing.py -s metadata/sample_summary.xlsx \
 		-g <group#> -l <gene_list> -i <genome>.nix \ 
 		-r <gene_annotation>.gtf -o job_scripts/<readsproc_job>.sbatch\
-		--mail_user <email_address>
+		<--stranded> --mail_user <email_address>
 	sbatch job_scripts/<readsproc_job>.sbatch
 	```
 
