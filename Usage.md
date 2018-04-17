@@ -13,7 +13,7 @@
 
 2. #### Reads alignment and gene expression quantification
 	
-	This module builds the SLURM job script from sample summary. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). The user may opt to recive email notification when the run fails or completes.
+	This module builds the SLURM job script from sample summary. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). The user may opt to recive email notification when the run fails or completes. If strand-specific protocol is used, add argument `--stranded` for HTSeq reads count.
 	
 	```
 	python tools/build_reads_processing.py -s metadata/sample_summary.xlsx \
