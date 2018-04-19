@@ -1,6 +1,15 @@
 #### About This Pipeline
 
-This RNA-seq analysis pipeline is designed for processing data generated from (TF-encoding) gene perturbation, time series, and multiple level treatment experiments. As illustrated below, it includes modules (1) pre-alignment sample QC, (2) RNA-seq reads alignment, (3) transcriptome expression analysis, (4) post-alignment QC,  (5) sample quality audit, and (6) differential expression (DE) analysis. Its optional modules provide more thorough quality analysis and help guide future experimental design. The pipeline aim at minimizing human effort in metadata maintenance, sample quality assessment and DE design, while maximizing the versatility in handling complex experiment design. 
+This RNA-seq analysis pipeline is designed for processing data generated from (TF-encoding) gene perturbation, time series, and multiple level treatment experiments. The pipeline aim at minimizing human effort in metadata maintenance, sample quality assessment and DE design, while maximizing the versatility in handling complex experiment design. As illustrated, it streamlines as the followings:
+
+1. Assess pre-alignment sample quality 
+2. Align reads to the reference genome
+3. Quantify transcriptomic expression levels
+4. Assess post-alignment sample quality 
+5. Audit each sample and update human decision on the quality check 
+6. Analyze differentially expressed (DE) genes
+
+The optional modules provide more thorough quality check and help guide future experimental design. 
 
 #### User Manual
 
