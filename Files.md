@@ -63,7 +63,7 @@
 	Column | Description
 	--- | ---
 	TOTAL_READS | Total read count
-	COMPLEXITY | Percentage of uniquely aligned reads
+	ALIGN_PCT | Percentage of uniquely aligned reads
 	MUT_FOW | Efficiency of gene perturbation
 	<MARKER_FOM> | Efficiency of the replaced drug-marker gene
 	<COV_MED_REPIDs> | Replicate concordance of each combination of replicates, e.g. if you have replicates 1,2,3, there will be COV_MED_REP123, COV_MED_REP12, COV_MED_REP13, COV_MED_REP23. 
