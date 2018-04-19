@@ -1,8 +1,8 @@
 ### 1. Data preparation and pre-alignment QC
 	
-1. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link or copy the reads files to it. Both zipped `*.gz` or unzipped fastq reads files are acceptable.
-2. **[Optional]** Update the thresholds for sample QC in configrue file `tools/qc_config.yaml`.
-3. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis.
+i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link or copy the reads files to it. Both zipped `*.gz` or unzipped fastq reads files are acceptable.
+ii. **[Optional]** Update the thresholds for sample QC in configrue file `tools/qc_config.yaml`.
+iii. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis.
 
 ```
 python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <group#> -w <wildtype> -d reports/design_table.group_<group#>.xlsx
@@ -34,7 +34,7 @@ Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matr
 
 ### 4. Quality assessment
 
-1. #### Assess the quality of each sample 
+#### i. Assess the quality of each sample 
 
 The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be tab delimited, if more than one marker is used.
 	
@@ -44,7 +44,7 @@ python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <group#> -r <m
 
 **[Important]** Proceed to the following steps ii and iii as needed, or jump to step iv.
 
-2. #### **[Optional]** Assess the efficiency of gene perturbation
+#### ii. [Optional] Assess the efficiency of gene perturbation
 	
 Make automated IGV snapshot of the problematic mutant and marker genes. The output snapshot is titled `[<sample>]<gene_mutant>.png`. Two snapshots will be made for double mutant, and so forth.
 
@@ -54,7 +54,7 @@ python tools/build_igv_snapshot.py -q reports/sample_quality.group_<group#>.xlsx
 sbatch job_scripts/igv_snapshot.sbatch
 ```
 
-3. #### **[Optional]** Make saturation plots for samples grouped by genotype
+#### iii. [Optional] Make saturation plots for samples grouped by genotype
 	
 Each output plot titled `[genotype].png` contains all replicates/samples belonging to the same genotype. `-k` is the stringency to detect features with > k counts.
 
@@ -62,11 +62,11 @@ Each output plot titled `[genotype].png` contains all replicates/samples belongi
 Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/saturation_curves.group_<group#>/
 ```
 
-4. #### Manually audit sample quality
+#### iv. Manually audit sample quality
 	
 Review the QA file `reports/sample_quality.group_<group#>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, leave it blank.
 
-5. #### Update audit of sample summary
+#### v. Update audit of sample summary
 
 ```
 python tools/update_audit.py -q reports/sample_quality.group_<group#>.xlsx -g <group#> -s metadata/sample_summary.xlsx 
