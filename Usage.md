@@ -1,7 +1,9 @@
 ### 1. Data preparation and pre-alignment QC
 	
 i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link or copy the reads files to it. Both zipped `*.gz` or unzipped fastq reads files are acceptable.
+
 ii. **[Optional]** Update the thresholds for sample QC in configrue file `tools/qc_config.yaml`.
+
 iii. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis.
 
 ```
