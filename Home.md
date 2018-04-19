@@ -1,4 +1,4 @@
-#### About This Pipeline
+## About This Pipeline
 
 This RNA-seq analysis pipeline is designed for processing data generated from (TF-encoding) gene perturbation, time series, and multiple level treatment experiments. The pipeline aim at minimizing human effort in metadata maintenance, sample quality assessment and DE design, while maximizing the versatility in handling complex experiment design. As illustrated, it streamlines as the followings:
 
@@ -11,14 +11,14 @@ This RNA-seq analysis pipeline is designed for processing data generated from (T
 
 The optional modules provide more thorough quality check and help guide future experimental design. 
 
-#### User Manual
+## User Manual
 
 1. #### [System Requirement](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Requirement)
 2. #### [Setup Guide](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Setup) 
 3. #### [Module Usage](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Usage)
 4. #### [File Description](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Files)
 
-#### Workflow Illustration
+## Workflow Illustration
 
 ![RNA-seq Pipeline](https://github.com/yiming-kang/crypto_pipe.dev/blob/master/pipeline_illustration.png)
 
