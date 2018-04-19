@@ -1,5 +1,7 @@
 This pipeline is designed for HTCF users. SLURM workload manager streamlines the RNA-seq analysis modules. The following tools/modules/packages are required and tested on the respective versions:
 
+	Python v2.7.12
+	R v3.2.1
 	SLURM v17.02.6
 	novoalign v3.07.00
 	stringtie v1.3.3b
