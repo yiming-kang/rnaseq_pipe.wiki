@@ -5,7 +5,6 @@
 	3. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis.
 
 	```
-	ml pandas/0.20.3
 	python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <group#> -w <wildtype> -d reports/design_table.group_<group#>.xlsx
 	```
 
@@ -23,7 +22,6 @@
 	This module builds count matrix of gene expression levels for your analysis group, and uses DESeq2 normalization method to estimate size factor of each sample, then normalizes the count matrix. There are two types count data processed: (1) reads count on CDS (excluding UTRs), which is only used for sample QA, e.g. assessing efficiency of gene mutation; (2) read count on exon, which should be used for DE analysis.  
 	
 	```
-	ml R/3.2.1
 	python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<group#>.expr.txt -o expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -l H99/gids
 	Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -o expression/htseq_count_matrix/normalized_cds_count_matrix.group_<group#>.csv
 	```
@@ -55,7 +53,6 @@
 		Each output plot titled `[genotype].png` contains all replicates/samples belonging to the same genotype. `-k` is the stringency to detect features with > k counts.
 
 	```
-	ml R/3.2.1
 	Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/saturation_curves.group_<group#>/
 	```
 
@@ -74,7 +71,6 @@
 	This module run differential expression (DE) analysis of each sample contrast group in your design table. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
 
 	```
-	ml R/3.2.1
 	Rscript tools/run_DE.r -m <de_module> -d reports/design_table.group_<group#>.xlsx -q reports/sample_quality.group_<group#>.xlsx -c expression/htseq_count_matrix/exon_count_matrix.group_<group#>.csv -o diffexpr/<de_module>/group_<group#>/
 	```
 
