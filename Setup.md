@@ -1,6 +1,13 @@
-### 1. Get ready genome refnereces
+### 1. Make empty sub-directories and link `sequence` directory
+
+```
+mkdir -p {alignment/{novoalign},expression/{htseq,htseq_count_matrix},diffexpr/{deseq2,edger},job_scripts/{lookup_files},metadata,log,reports}
+ln -s /scratch/mblab/mblab.shared/sequence ./
+```
+
+### 2. Get ready genome references
 	
-Obtain genome (`.fasta` or `.fa`), gene annotation (`.gtf` or `.gff`), and list of genes IDs (`gids`) for your strain of interest. For example, `H99.zip` contains the followings for C. neoformans (strain H99):
+Obtain genome (`.fasta`/`.fa`), gene annotation (`.gtf`/`.gff`), and list of genes IDs (`gids`) for your strain of interest. For example, `H99.zip` contains the followings for C. neoformans (strain H99):
 
 ```
 ├── crNeoH99.fasta
@@ -8,19 +15,14 @@ Obtain genome (`.fasta` or `.fa`), gene annotation (`.gtf` or `.gff`), and list 
 └── gids
 ```
 
-### 2. Build index for the reference genome
+### 3. Build index for the reference genome
 	
 Make sure the version of aligner used for genome indexing is consistent with that for read alignment. Check aligner manual for details.
 
-```	
+```
+cd <reference_genome>
 ml novoalign/3.07.00
 novoindex <genome>.nix <genome>.fasta 
-```
-
-### 3. Make empty direcotries
-
-```
-mkdir -p {alignment/{novoalign},expression/{htseq,htseq_count_matrix},diffexpr/{deseq2,edger},job_scripts/{lookup_files},log,reports,sequence}
 ```
 
 ### 4. Install Python packages
