@@ -20,5 +20,5 @@ The optional modules provide more thorough quality check and help guide future e
 
 ## Workflow Illustration
 
-![RNA-seq Pipeline](https://github.com/yiming-kang/crypto_pipe.dev/blob/master/pipeline_illustration.png)
+![RNA-seq Pipeline](https://github.com/yiming-kang/crypto_pipe.dev/blob/master/pipeline.png)
 
