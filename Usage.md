@@ -28,7 +28,7 @@ sbatch job_scripts/<readsproc_job>.sbatch
 This module builds count matrix of gene expression levels for your analysis group, and uses DESeq2 normalization method to estimate size factor of each sample, then normalizes the count matrix. There are two types count data processed: (1) reads count on CDS (excluding UTRs), which is only used for sample QA, e.g. assessing efficiency of gene mutation; (2) read count on exon, which should be used for DE analysis.  
 	
 ```
-python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<group#>.expr.txt -o expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -l H99/gids
+python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<group#>.expr.txt -o expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -l <gene_list>
 Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -o expression/htseq_count_matrix/normalized_cds_count_matrix.group_<group#>.csv
 ```
 
