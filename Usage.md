@@ -41,7 +41,7 @@ Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matr
 The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be tab delimited, if more than one marker is used.
 	
 ```
-python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <group#> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -o reports/sample_quality.group_<group#>.xlsx
+python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <group#> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<group#>.csv -o reports/sample_quality.group_<group#>.xlsx
 ```
 
 **[Important]** Proceed to the following steps ii and iii as needed, or jump to step iv.
