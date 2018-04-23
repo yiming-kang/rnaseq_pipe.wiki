@@ -1,7 +1,7 @@
 ### 1. Make empty sub-directories and link `sequence` directory
 
 ```
-mkdir -p {alignment/{novoalign},expression/{htseq,htseq_count_matrix},diffexpr/{deseq2,edger},job_scripts/{lookup_files},metadata,log,reports}
+mkdir -p {alignment/novoalign,expression/{htseq,htseq_count_matrix},diffexpr/{deseq2,edger},job_scripts/lookup_files,metadata,log,reports}
 ln -s /scratch/mblab/mblab.shared/sequence ./
 ```
 
