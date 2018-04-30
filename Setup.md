@@ -60,6 +60,7 @@ iii. `user-defined-genomes.txt`
 4. Go to the cluster IGV directory. Edit the following lines in file `$HOME/igv/prefs.properties`:
 
 ```
+SAM.COLOR_BY=READ_STRAND
 DEFINE_GENOME_INPUT_DIRECTORY_KEY=<your_cluster_home_dir>/igv/<genome>
 DEFAULT_GENOME_KEY=<genome>
 ```
