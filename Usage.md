@@ -48,11 +48,11 @@ python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <
 
 #### ii. [Optional] Assess the efficiency of gene perturbation
 	
-Make automated IGV snapshot of the problematic mutant and marker genes. The output snapshot is titled `[<sample>]<gene_mutant>.png`. Two snapshots will be made for double mutant, and so forth.
+Make automated IGV snapshot of the problematic mutant and marker genes. The output snapshot is titled `[<sample>]<gene_mutant>`. Two snapshots will be made for double mutant, and so forth. Optional arguments `--igv_flank` allows a custom flanking region to both sides of the gene; `--snapshot_format` is default to png but svg is recommend for high-res vector image format.
 
 ```
 ml pysam/0.11.0
-python tools/build_igv_snapshot.py -q reports/sample_quality.group_<groupID>.xlsx -g <gene_annotation>.gtf -gm <genome> -w <wildtype> -o reports/inefficient_mutation.group_<groupID>/
+python tools/build_igv_snapshot.py -q reports/sample_quality.group_<groupID>.xlsx -g <gene_annotation>.gtf -gm <genome> -w <wildtype> --igv_flank <flanking_region> --snapshot_format [png/svg] -o reports/inefficient_mutation.group_<groupID>/
 sbatch job_scripts/igv_snapshot.sbatch
 ```
 
