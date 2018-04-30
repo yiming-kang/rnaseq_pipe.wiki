@@ -55,7 +55,7 @@ i. `$HOME/igv/<genome>` (including an indexing file `.fasta.fai`)
 
 ii. `.genome` file (the IGV genome file)
 
-iii. `user-defined-genomes.txt`  
+iii. `user-defined-genomes.txt`. Open this file on the server, and check the correctness of the .genome file path in the 2nd column.
 
 4. Go to the cluster IGV directory. Edit the following lines in file `$HOME/igv/prefs.properties`:
 
