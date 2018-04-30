@@ -4,10 +4,10 @@ i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link
 
 ii. **[Optional]** Update the thresholds for sample QC in configrue file `tools/qc_config.yaml`.
 
-iii. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis.
+iii. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis. If the metadata contains conditions descriptors (column names) different from `TREATMENT` and `TIME_POINT`, you need to specify the `--condition_descriptors` based on your experiment design.
 
 ```
-python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <group#> -w <wildtype> -d reports/design_table.group_<group#>.xlsx
+python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <groupID> -w <wildtype> -d reports/design_table.group_<groupID>.xlsx [--condition_descriptors xxx]
 ```
 
 ***
@@ -17,7 +17,7 @@ python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<met
 This is the bottleneck module. So we build the SLURM job script and submit it for distributed processing. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). If strand-specific or non-strand-specific library prep protocol is know, use argument `--stranded` and choose from `yes`,`no`,`reverse` (default to `no`) for HTSeq reads count. Finally, user may opt to receive email notification when the job fails or completes.
 	
 ```
-python tools/build_reads_processing.py -s metadata/sample_summary.xlsx -g <group#> -i <genome>.nix -r <gene_annotation>.gtf --stranded <yes/no/reverse> -o job_scripts/<readsproc_job>.sbatch --mail_user <email_address>
+python tools/build_reads_processing.py -s metadata/sample_summary.xlsx -g <groupID> -i <genome>.nix -r <gene_annotation>.gtf --stranded <yes/no/reverse> -o job_scripts/<readsproc_job>.sbatch --mail_user <email_address>
 sbatch job_scripts/<readsproc_job>.sbatch
 ```
 
@@ -28,8 +28,8 @@ sbatch job_scripts/<readsproc_job>.sbatch
 This module builds count matrix of gene expression levels for your analysis group, and uses DESeq2 normalization method to estimate size factor of each sample, then normalizes the count matrix. There are two types count data processed: (1) reads count on CDS (excluding UTRs), which is only used for sample QA, e.g. assessing efficiency of gene mutation; (2) read count on exon, which should be used for DE analysis.  
 	
 ```
-python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<group#>.expr.txt -o expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -l <gene_list>
-Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matrix.group_<group#>.csv -o expression/htseq_count_matrix/normalized_cds_count_matrix.group_<group#>.csv
+python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/cds_count_matrix.group_<groupID>.csv -l <gene_list>
+Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matrix.group_<groupID>.csv -o expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv
 ```
 
 ***
@@ -41,7 +41,7 @@ Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matr
 The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be tab delimited, if more than one marker is used.
 	
 ```
-python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <group#> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<group#>.csv -o reports/sample_quality.group_<group#>.xlsx
+python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx]
 ```
 
 **[Important]** Proceed to the following steps ii and iii as needed, or jump to step iv.
@@ -52,7 +52,7 @@ Make automated IGV snapshot of the problematic mutant and marker genes. The outp
 
 ```
 ml pysam/0.11.0
-python tools/build_igv_snapshot.py -q reports/sample_quality.group_<group#>.xlsx -g <gene_annotation>.gtf -gm <genome> -w <wildtype> -o reports/inefficient_mutation.group_<group#>/
+python tools/build_igv_snapshot.py -q reports/sample_quality.group_<groupID>.xlsx -g <gene_annotation>.gtf -gm <genome> -w <wildtype> -o reports/inefficient_mutation.group_<groupID>/
 sbatch job_scripts/igv_snapshot.sbatch
 ```
 
@@ -61,17 +61,17 @@ sbatch job_scripts/igv_snapshot.sbatch
 Each output plot titled `[genotype].png` contains all replicates/samples belonging to the same genotype. `-k` is the stringency to detect features with > k counts.
 
 ```
-Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/saturation_curves.group_<group#>/
+Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/saturation_curves.group_<groupID>/
 ```
 
 #### iv. Manually audit sample quality
 	
-Review the QA file `reports/sample_quality.group_<group#>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, leave it blank.
+Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, leave it blank.
 
 #### v. Update audit of sample summary
 
 ```
-python tools/update_audit.py -q reports/sample_quality.group_<group#>.xlsx -g <group#> -s metadata/sample_summary.xlsx 
+python tools/update_audit.py -q reports/sample_quality.group_<groupID>.xlsx -g <groupID> -s metadata/sample_summary.xlsx 
 ```
 
 ***
@@ -81,5 +81,5 @@ python tools/update_audit.py -q reports/sample_quality.group_<group#>.xlsx -g <g
 This module run differential expression (DE) analysis of each sample contrast group in your design table. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
 
 ```
-Rscript tools/run_DE.r -m <de_module> -d reports/design_table.group_<group#>.xlsx -q reports/sample_quality.group_<group#>.xlsx -c expression/htseq_count_matrix/exon_count_matrix.group_<group#>.csv -o diffexpr/<de_module>/group_<group#>/
+Rscript tools/run_DE.r -m <de_module> -d reports/design_table.group_<groupID>.xlsx -q reports/sample_quality.group_<groupID>.xlsx -c expression/htseq_count_matrix/exon_count_matrix.group_<groupID>.csv -o diffexpr/<de_module>/group_<groupID>/
 ```
