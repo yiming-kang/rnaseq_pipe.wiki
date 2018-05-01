@@ -54,7 +54,7 @@ Optional arguments `--igv_flank` allows a custom flanking region to both sides o
 
 ```
 ml pysam/0.11.0
-python tools/build_igv_snapshot.py -q reports/sample_quality.group_<groupID>.xlsx -g <gene_annotation>.gtf -gm <genome> -w <wildtype> -o reports/inefficient_mutation.group_<groupID>/ [--igv_flank <flanking_region> --snapshot_format [png/svg]]
+python tools/build_igv_snapshot.py -g <groupID> -q reports/sample_quality.group_<groupID>.xlsx -a <gene_annotation>.gtf -gm <genome> -w <wildtype> -o reports/inefficient_mutation.group_<groupID>/ [--igv_flank <flanking_region> --snapshot_format [png/svg]]
 sbatch job_scripts/igv_snapshot.sbatch
 ```
 
