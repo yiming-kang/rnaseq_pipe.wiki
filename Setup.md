@@ -1,4 +1,4 @@
-### 1. Make empty sub-directories and link `sequence` directory
+### 1. Set up sub-directories
 
 ```
 mkdir -p {alignment/novoalign,expression/{htseq,htseq_count_matrix},diffexpr/{deseq2,edger},job_scripts/lookup_files,metadata,log,reports}
