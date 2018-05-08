@@ -44,9 +44,19 @@ The status (in bit form) summarizes the overall quality of each sample. The enco
 python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx]
 ```
 
-**[Important]** Proceed to the following steps ii and iii as needed, or jump to step iv.
+Now review the output QA file. If there are samples with inefficiently gene mutation (column MUT_FOW), run  **step iv** in this section to visualize IGV snapshots.
 
-#### ii. [Optional] Assess the efficiency of gene perturbation
+#### ii. Manually audit sample quality
+	
+Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, either set it to 1 as what auto audit marks or leave it blank.
+
+#### iii. Update audit of sample summary
+
+```
+python tools/update_audit.py -q reports/sample_quality.group_<groupID>.xlsx -g <groupID> -s metadata/sample_summary.xlsx 
+```
+
+#### iv. [Optional] Assess the efficiency of gene perturbation
 	
 Make automated IGV snapshot of the problematic mutant and marker genes. The output snapshot is titled `[<sample>]<gene_mutant>`. Two snapshots will be made for double mutant, and so forth. 
 
@@ -58,22 +68,20 @@ python tools/build_igv_snapshot.py -g <groupID> -q reports/sample_quality.group_
 sbatch job_scripts/igv_snapshot.sbatch
 ```
 
-#### iii. [Optional] Make saturation plots for samples grouped by genotype
+#### v. [Optional] Query expression matrix
+
+Zoom in to the sub- expression matrix. It makes queries on metadata features and genes of interest from the user, and prints the output sub-matrix (which can be optionally saved to a csv file).
+
+```
+python tools/query_expr_matrix.py -s metadata/sample_summary.xlsx -e expression/htseq_count_matrix/<normalized_expr_matrix>.csv [-o <output_expr_matrix>.csv] 
+```
+
+#### vi. [Optional] Make saturation plots for samples grouped by genotype
 	
 Each output plot titled `[genotype].png` contains all replicates/samples belonging to the same genotype. `-k` is the stringency to detect features with > k counts.
 
 ```
 Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/saturation_curves.group_<groupID>/
-```
-
-#### iv. Manually audit sample quality
-	
-Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, leave it blank.
-
-#### v. Update audit of sample summary
-
-```
-python tools/update_audit.py -q reports/sample_quality.group_<groupID>.xlsx -g <groupID> -s metadata/sample_summary.xlsx 
 ```
 
 ***
