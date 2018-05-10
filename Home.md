@@ -17,7 +17,7 @@ The optional modules provide more thorough quality check and help guide future e
 2. #### [Setup Guide](https://github.com/yiming-kang/rnaseq_pipe/wiki/Setup) 
 3. #### [Module Usage](https://github.com/yiming-kang/rnaseq_pipe/wiki/Usage)
 4. #### [File Description](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files)
-5. #### [Directory Structure](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories)
+5. #### [Directory Hierarchy](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories)
 
 ## Workflow Illustration
 
