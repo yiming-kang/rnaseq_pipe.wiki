@@ -3,3 +3,4 @@
 2. #### [Setup Guide](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Setup)
 3. #### [Module Usage](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Usage)
 4. #### [File Description](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Files)
+5. #### [Directory Structure](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories)
