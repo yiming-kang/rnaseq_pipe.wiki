@@ -13,12 +13,13 @@ The optional modules provide more thorough quality check and help guide future e
 
 ## User Manual
 
-1. #### [System Requirement](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Requirement)
-2. #### [Setup Guide](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Setup) 
-3. #### [Module Usage](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Usage)
-4. #### [File Description](https://github.com/yiming-kang/crypto_pipe.dev/wiki/Files)
+1. #### [System Requirement](https://github.com/yiming-kang/rnaseq_pipe/wiki/Requirement)
+2. #### [Setup Guide](https://github.com/yiming-kang/rnaseq_pipe/wiki/Setup) 
+3. #### [Module Usage](https://github.com/yiming-kang/rnaseq_pipe/wiki/Usage)
+4. #### [File Description](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files)
+5. #### [Directory Structure](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories)
 
 ## Workflow Illustration
 
-![RNA-seq Pipeline](https://github.com/yiming-kang/crypto_pipe.dev/blob/master/pipeline.png)
+![RNA-seq Pipeline](https://github.com/yiming-kang/rnaseq_pipe/blob/master/pipeline.png)
 
