@@ -1,99 +1,80 @@
-### Directory structure
+### Directory hierarchy
 
+```
 ├── alignment
 │   └── novoalign
+│       ├── <genotype-sample_1>
+│       │   ├── aligned_reads_sorted.bam
+│       │   ├── novoalign.log
+│       │   └── novosort.log
+│       ├── <genotype-sample_2>
+│       │   └── ...
+│       ├── <genotype-sample_3>
+│       │   └── ...
+│       └── ...
 ├── diffexpr
 │   ├── deseq2
-│   ├── design_table.group_10.xlsx
-│   ├── design_table.group_11.xlsx
-│   ├── design_table.group_1.xlsx
-│   ├── design_table.group_2.xlsx
-│   ├── design_table.group_3.xlsx
-│   ├── design_table.group_4.xlsx
-│   ├── design_table.group_7.xlsx
-│   ├── design_table.group_8.xlsx
-│   ├── design_table.group_9.xlsx
-│   ├── design_table.timeseries.group_1.xlsx
+│   │   ├── [<fixed_descriptor>]<descriptor_for_constrast_1>.txt
+│   │   ├── [<fixed_descriptor>]<descriptor_for_constrast_2>.txt
+│   │   ├── [<fixed_descriptor>]<descriptor_for_constrast_3>.txt
+│   │   └──...
 │   └── edger
+│   │   ├── [<fixed_descriptor>]<descriptor_for_constrast_1>.txt
+│   │   ├── [<fixed_descriptor>]<descriptor_for_constrast_2>.txt
+│   │   ├── [<fixed_descriptor>]<descriptor_for_constrast_3>.txt
+│   │   └── ...
+│   └── design_table.<group_id>.xlsx
 ├── expression
 │   ├── htseq
-│   ├── htseq_count_matrix
-│   ├── stringtie
-│   └── stringtie_count_matrix
-├── H99
-│   ├── crNeoH99.fasta
-│   ├── crNeoH99.fasta.fai
-│   ├── crNeoH99.gtf
-│   ├── crNeoH99.nix
-│   ├── crNeoH99.peptides.fasta
-│   ├── drug_cassettes.gtf
-│   ├── gids
-│   ├── H99_GENOME_SUMMARY
-│   ├── regulator.gids
-│   └── tmp
+│   │   ├── <genotype-sample_1>
+│   │   │   ├── cds_count.tsv
+│   │   │   └── exon_count.tsv
+│   │   ├── <genotype-sample_2>
+│   │   │   ├── ...
+│   │   ├── <genotype-sample_3>
+│   │   │   ├── ...
+│   │   └── ...
+│   └── htseq_count_matrix
+│       ├── cds_count_matrix.<group_id>.csv
+│       ├── exon_count_matrix.<group_id>.csv
+│       ├── normalized_cds_count_matrix.<group_id>.csv
+│       └── normalized_exon_count_matrix.<group_id>.csv
+├── <genome>
+│   ├── <genome>.fasta
+│   ├── <genome>.fasta.fai
+│   ├── <genome>.gtf/gff
+│   ├── <genome>.nix
+│   └── <gene_list>
 ├── job_scripts
-│   ├── igv_snapshot.sbatch
 │   ├── lookup_files
-│   ├── readsproc_group10.sbatch
-│   ├── readsproc_group11.sbatch
-│   ├── readsproc_group1.sbatch
-│   ├── readsproc_group2.sbatch
-│   ├── readsproc_group3.sbatch
-│   ├── readsproc_group4.sbatch
-│   ├── readsproc_group7.sbatch
-│   ├── readsproc_group8.sbatch
-│   ├── readsproc_group9.sbatch
-│   └── readsproc_job.timeseries.sbatch
-├── KN99
-│   ├── crNeoKN99.fasta
-│   ├── crNeoKN99.fasta.fai
-│   ├── crNeoKN99.gtf
-│   ├── crNeoKN99.pep
-│   └── crNeoKN99.transcripts.fasta
+│   ├── igv_snapshot_<group_id>.sbatch
+│   └── readsproc_<group_id>.sbatch
 ├── log
 ├── metadata
-│   ├── EXPERIMENT_10.xlsx
-│   ├── EXPERIMENT_11.xlsx
-│   ├── EXPERIMENT_1.xlsx
-│   ├── EXPERIMENT_2.xlsx
-│   ├── EXPERIMENT_3.xlsx
-│   ├── EXPERIMENT_4.xlsx
-│   ├── EXPERIMENT_7.xlsx
-│   ├── EXPERIMENT_8.xlsx
-│   ├── EXPERIMENT_9.xlsx
-│   ├── EXPERIMENT_TIMESERIES_2013.xlsx
-│   ├── EXPERIMENT_TIMESERIES_2016.xlsx
-│   ├── sample_summary.1-8.xlsx
-│   ├── sample_summary.timeseries.xlsx
+│   ├── <metadata_file_1>.xlsx
+│   ├── <metadata_file_2>.xlsx
+│   ├── <metadata_file_3>.xlsx
+│   ├── ...
 │   └── sample_summary.xlsx
 ├── reports
-│   ├── archive.sample_quality.group_9-11
-│   ├── group_11.old
-│   ├── inefficient_mutation.group_1
-│   ├── inefficient_mutation.group_10
-│   ├── inefficient_mutation.group_11
-│   ├── inefficient_mutation.group_2
-│   ├── inefficient_mutation.group_3
-│   ├── inefficient_mutation.group_4
-│   ├── inefficient_mutation.group_8
-│   ├── inefficient_mutation.group_9
-│   ├── inefficient_mutation.group_Tneg1
-│   ├── sample_quality.group_10.exon_count.xlsx
-│   ├── sample_quality.group_10.xlsx
-│   ├── sample_quality.group_11.exon_count.xlsx
-│   ├── sample_quality.group_11.xlsx
-│   ├── sample_quality.group_1.xlsx
-│   ├── sample_quality.group_2.xlsx
-│   ├── sample_quality.group_3.xlsx
-│   ├── sample_quality.group_4.xlsx
-│   ├── sample_quality.group_7.xlsx
-│   ├── sample_quality.group_8.xlsx
-│   ├── sample_quality.group_9.exon_count.xlsx
-│   ├── sample_quality.group_9.xlsx
-│   ├── sample_quality.timeseries.group_1.xlsx
-│   ├── saturation_curves.group_9
-│   ├── saturation_curves.group_9.k1
-│   ├── saturation_curves.group_9.k2
-│   └── saturation_curves.group_9.k3
-├── sequence -> /scratch/mblab/mblab.shared/sequence/
-└── tools -> /scratch/mblab/yiming.kang/rnaseq_pipe/tools/
+│   ├── inefficient_mutation
+│   │   ├── <genotype-sample_1>.bed
+│   │   ├── [<genotype-sample_1>]<genotype>.svg
+│   │   ├── <genotype-sample_2>.bed
+│   │   ├── [<genotype-sample_2>]<genotype>.svg
+│   │   └── ...
+│   └── sample_quality.<group_id>.xlsx
+├── sequence
+│   ├── run_<#>_samples
+│   │   ├── <read_file_1>.fastq[.gz]
+│   │   ├── <read_file_2>.fastq[.gz]
+│   │   ├── <read_file_3>.fastq[.gz]
+│   │   └── ...
+│   ├── run_<#>_samples
+│   │   └── ...
+│   └── ...
+└── tools
+    ├── qc_config.yaml
+    ├── <python_code>
+    └── <r_code>
+```
