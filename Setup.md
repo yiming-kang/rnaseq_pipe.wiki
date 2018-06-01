@@ -72,7 +72,7 @@ iii. Copy the IGV directory `$HOME/igv/` from your laptop to `$HOME/igv/` on clu
 
 #### 2. On the cluster:
 
-i. Open file `user-defined-genomes.txt` on the cluster, and check the correctness of the .genome file path in the 2nd column.
+i. Open file `user-defined-genomes.txt` on the cluster, and check the correctness of the `.genome` file path in the 2nd column.
 
 ii. Go to the IGV directory on cluster. Edit the following lines in file `$HOME/igv/prefs.properties`:
 
