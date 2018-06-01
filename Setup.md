@@ -78,6 +78,4 @@ ii. Go to the IGV directory on cluster. Edit the following lines in file `$HOME/
 
 ```
 SAM.COLOR_BY=READ_STRAND
-DEFINE_GENOME_INPUT_DIRECTORY_KEY=<Full_path_to_igv>/<genome>
-DEFAULT_GENOME_KEY=<genome>
 ```
