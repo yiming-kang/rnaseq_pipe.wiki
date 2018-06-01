@@ -51,13 +51,15 @@ module load R/3.2.1
 R
 ```
 
-Install the following R BioConductor packages `DESeq2`, `edgeR`, and `NOISeq`:
+Install the following R BioConductor packages `DESeq2`, `edgeR`, `NOISeq`, `optparse` and `xlsx`:
 
 ```R
 > source("https://bioconductor.org/biocLite.R")
 > biocLite("DESeq2")
 > biocLite("edgeR")
 > biocLite("NOISeq")
+> install.packages("optparse")
+> install.packages("xlsx")
 ```
 
 ### 7. [Optional] Build IGV genome file for automated IGV snapshot 
