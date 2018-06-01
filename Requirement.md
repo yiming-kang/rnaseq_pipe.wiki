@@ -33,4 +33,6 @@ xlrd v1.1.0
 DESeq2 v1.10.1
 EdgeR v3.12.1
 NOISeq v2.14.1
+optparse v1.3.2
+xlsx v0.5.7
 ```
