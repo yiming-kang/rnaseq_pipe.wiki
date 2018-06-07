@@ -1,5 +1,20 @@
 ### Directory hierarchy
 
+The directories are module based. Each sample has it own directory or file prefix named as `<genotype-sampleID>` in each module. The followings are a bird eye view the module-based directories.
+
+* `metadata/` contains metadata sheets of individual RNA-seq batches, and sample summary spreadsheet 
+* `<genome>/` contains genome sequence, gene annotation, and gene list
+* `sequence/` contains RNA-seq reads files
+* `tools/` contains all code files
+* `job_scripts` contains the generated job scripts to be submitted to SLURM  
+* `alignment/` contains the reads alignment and log files
+* `expression/` contains the gene expression files
+* `diffexpr/` contains the DE analysis results 
+* `report/` contains the spreadsheets of quality assessment (QA), and relevant helper modules used to re-assess the sample quality
+* `log/` contains logs of SLURM jobs
+
+The detailed dissection is listed below.
+
 ```
 ├── alignment
 │   └── novoalign
