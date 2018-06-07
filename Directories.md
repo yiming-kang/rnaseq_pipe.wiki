@@ -1,6 +1,6 @@
 ### Directory hierarchy
 
-The directories are module based. Each sample has it own directory or file prefix named as `<genotype-sampleID>` in each module. The followings are a bird eye view the module-based directories.
+The directories are module based. Each sample has it own directory or file prefix named as `<genotype-sampleID>` for each module. The followings are a bird eye view the module-based directories.
 
 * `metadata/` contains metadata sheets of individual RNA-seq batches, and sample summary spreadsheet 
 * `<genome>/` contains genome sequence, gene annotation, and gene list
