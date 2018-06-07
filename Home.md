@@ -13,11 +13,11 @@ The optional modules provide more thorough quality check and help guide future e
 
 ## User Manual
 
-1. #### [System Requirement](https://github.com/yiming-kang/rnaseq_pipe/wiki/Requirement) -- System and software requirements to run this piepline
-2. #### [Setup Guide](https://github.com/yiming-kang/rnaseq_pipe/wiki/Setup) -- One time setup of the files and softwares to be used 
-3. #### [Module Usage](https://github.com/yiming-kang/rnaseq_pipe/wiki/Usage) -- Instruction of how to run the analysis modules
-4. #### [File Description](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files) -- Detailed description of the major data files
-5. #### [Directory Hierarchy](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories) -- Dissection of the directory/file structure
+1. **[System Requirement](https://github.com/yiming-kang/rnaseq_pipe/wiki/Requirement)**: System and software requirements to run this piepline
+2. **[Setup Guide](https://github.com/yiming-kang/rnaseq_pipe/wiki/Setup)**: One time setup of the files and softwares to be used 
+3. **[Module Usage](https://github.com/yiming-kang/rnaseq_pipe/wiki/Usage)**: Instruction of how to run the analysis modules
+4. **[File Description](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files)**: Detailed description of the major data files
+5. **[Directory Hierarchy](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories)**: Dissection of the directory/file structure
 
 ## Workflow Illustration
 
