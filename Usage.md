@@ -90,7 +90,7 @@ Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/satu
 	
 This module run differential expression (DE) analysis of each sample contrast group in your design table. First, build the design table.
 ```
-python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d diffexpr/<design_table>.xlsx -w BY4741 [--condition_descriptors XXX]
+python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d diffexpr/design_table.group_<groupID>.xlsx -w BY4741 [--condition_descriptors XXX]
 ```
 
 Then, run the analysis script. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
