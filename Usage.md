@@ -7,7 +7,7 @@ ii. **[Optional]** Update the thresholds for sample QC in configrue file `tools/
 iii. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis. If the metadata contains conditions descriptors (column names) different from `TREATMENT` and `TIME_POINT`, you need to specify the `--condition_descriptors` based on your experiment design.
 
 ```
-python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <groupID> -w <wildtype> -d diffexpr/design_table.group_<groupID>.xlsx [--condition_descriptors xxx]
+python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <groupID> [--condition_descriptors xxx]
 ```
 
 ***
@@ -88,7 +88,12 @@ Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/satu
 
 ### 5. Differential expression  
 	
-This module run differential expression (DE) analysis of each sample contrast group in your design table. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
+This module run differential expression (DE) analysis of each sample contrast group in your design table. First, build the design table.
+```
+python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d diffexpr/<design_table>.xlsx -w BY4741 [--condition_descriptors XXX]
+```
+
+Then, run the analysis script. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
 
 ```
 Rscript tools/run_DE.r -m <de_module> -d diffexpr/design_table.group_<groupID>.xlsx -q reports/sample_quality.group_<groupID>.xlsx -c expression/htseq_count_matrix/exon_count_matrix.group_<groupID>.csv -o diffexpr/<de_module>/group_<groupID>/
