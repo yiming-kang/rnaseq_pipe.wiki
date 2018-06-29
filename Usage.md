@@ -1,3 +1,12 @@
+### Table of Contents
+1. [Data preparation and pre-alignment QC](#1-data-preparation-and-pre-alignment-qc)
+2. [Reads alignment and gene expression quantification](#2-reads-alignment-and-gene-expression-quantification)
+3. [Normalize count matrix](#3-normalize-count-matrix)
+4. [Quality assessment](#4-quality-assessment)
+5. [Differential expression](#5-differential-expression)
+***
+
+
 ### 1. Data preparation and pre-alignment QC
 	
 i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link or copy the reads files to it. Both zipped `*.gz` or unzipped fastq reads files are acceptable.
