@@ -4,7 +4,7 @@ i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link
 
 ii. **[Optional]** Update the thresholds for sample QC in configrue file `tools/qc_config.yaml`.
 
-iii. Prepare samples that will be analyzed together in the same analysis group. This module sifts low-quality sample before alignment, update sample summary sheet, and generates a design table with default contrast group that will be used in DE analysis. If the metadata contains conditions descriptors (column names) different from `TREATMENT` and `TIME_POINT`, you need to specify the `--condition_descriptors` based on your experiment design.
+iii. Prepare samples that will be analyzed together within a processing group (This is only used for batch processing samples up to the QA step. Any analysis after QA does not require this group identifier). This module sifts low-quality sample before alignment, and update sample summary sheet. If the metadata contains conditions descriptors (column names) different from `TREATMENT` and `TIME_POINT`, you need to specify the `--condition_descriptors` based on your experiment design.
 
 ```
 python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <groupID> [--condition_descriptors xxx]
@@ -88,7 +88,7 @@ Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/satu
 
 ### 5. Differential expression  
 	
-This module run differential expression (DE) analysis of each sample contrast group in your design table. First, build the design table.
+This module run differential expression (DE) analysis of each sample contrast group in your design table. First, build the design table by running the following code or make your the design table for your own purpose.
 ```
 python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d diffexpr/design_table.group_<groupID>.xlsx -w BY4741 [--condition_descriptors XXX]
 ```
