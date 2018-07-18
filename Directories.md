@@ -1,6 +1,6 @@
 ### Directory hierarchy
 
-The master layer directories have 3 categories: [data](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#data), [code](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#code), and [module](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#module). Under each pipeline modules, a sample has it own directory or file prefix named as `<genotype-sampleID>`. 
+The directories in master layer can be categorized into **[data](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#data)**, **[code](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#code)**, and **[module](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#module)**. **Data** includes genomic data, sequencing reads, and sample metadata. **Code** includes backbone code as well as SLURM job scripts generated for pipeline modules. **Module** includes reads alignment, expression quantification, differential expression analysis, and quality assessment. Under each pipeline module, a sample has its naming prefix as `<genotype-sampleID>`. 
 
 #### Data 
 - `<genome>` contains genome sequence, gene annotation, and gene list
@@ -29,15 +29,6 @@ The master layer directories have 3 categories: [data](https://github.com/yiming
 │   ├── ...
 │   └── sample_summary.xlsx
 ```
-- `report` contains the spreadsheets of quality assessment (QA), and relevant helper modules used to re-assess the sample quality
-```
-├── reports
-│   ├── inefficient_mutation
-│   │   ├── <genotype-sample_1>.bed
-│   │   ├── [<genotype-sample_1>]<genotype>.svg
-│   │   └── ...
-│   └── sample_quality.<group_id>.xlsx
-```
 
 #### Code
 - `tools` contains all code files
@@ -57,7 +48,7 @@ The master layer directories have 3 categories: [data](https://github.com/yiming
 ``` 
 - `log` contains logs of SLURM jobs
 
-#### Modules 
+#### Module
 - `alignment` contains the reads alignment and alignment info
 ```
 ├── alignment
@@ -94,4 +85,13 @@ The master layer directories have 3 categories: [data](https://github.com/yiming
 │       ├── [<fixed_descriptor>]<contrast_group1>.txt
 │       ├── [<fixed_descriptor>]<contrast_group2>.txt
 │       └── ... 
+```
+- `report` contains the spreadsheets of quality assessment (QA), and relevant helper modules used to re-assess the sample quality
+```
+├── reports
+│   ├── inefficient_mutation
+│   │   ├── <genotype-sample_1>.bed
+│   │   ├── [<genotype-sample_1>]<genotype>.svg
+│   │   └── ...
+│   └── sample_quality.<group_id>.xlsx
 ```
