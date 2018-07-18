@@ -124,5 +124,5 @@ python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d
 Then, run the analysis script. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
 
 ```
-Rscript tools/run_DE.r -m <de_module> -d diffexpr/design_table.group_<groupID>.xlsx -s metadata/sample_summary.xlsx -c expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -o diffexpr/<de_module>/group_<groupID>/
+Rscript tools/run_DE.r -m <de_module> -d diffexpr/design_table.group_<groupID>.xlsx -q metadata/sample_summary.xlsx -c expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -o diffexpr/<de_module>/group_<groupID>/
 ```
