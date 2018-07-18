@@ -46,7 +46,7 @@ GROUP | Analysis group number
 
 Column | Description
 --- | ---
-ST_<QA_METRIC> | Status of each QC metric. 1 indicates the sample DOES NOT flags a problem of the corresponding QA. 
+ST_<QA_METRIC> | Status of each QC metric. 1 flags sample with a problem of the corresponding QA. 
 AUTO_AUDIT, MANUAL_AUDIT, USER, NOTES | Sample audit. See QA columns of sample quality file for details.
 
 
