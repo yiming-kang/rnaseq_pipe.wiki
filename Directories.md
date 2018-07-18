@@ -30,6 +30,8 @@ The directories in master layer can be categorized into **[data](https://github.
 │   └── sample_summary.xlsx
 ```
 
+***
+
 #### Code
 - `tools` contains all code files
 ```
@@ -47,6 +49,8 @@ The directories in master layer can be categorized into **[data](https://github.
 │   └── ...
 ``` 
 - `log` contains logs of SLURM jobs
+
+***
 
 #### Module
 - `alignment` contains the reads alignment and alignment info
