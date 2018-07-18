@@ -11,12 +11,16 @@
 	
 i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link or copy the reads files to it. Both zipped `*.gz` or unzipped fastq reads files are acceptable.
 
-ii. **[Optional]** Update the thresholds for sample QC in configrue file `tools/qc_config.yaml`.
+ii. **[Optional]** Update the thresholds for sample QC in configure file `tools/qc_config.yaml`.
 
-iii. Prepare samples that will be analyzed together within a processing group (This is only used for batch processing samples up to the QA step. Any analysis after QA does not require this group identifier). This module sifts low-quality sample before alignment, and update sample summary sheet. If the metadata contains conditions descriptors (column names) different from `TREATMENT` and `TIME_POINT`, you need to specify the `--condition_descriptors` based on your experiment design.
+iii. This module uses [metadata sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#1-metadata-files) to sift low-quality sample before alignment and update [sample summary sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#2-sample-summary). The output sample summary sheet is the central repository for tracking the samples, experiment annotation, and QC status as they are processed through this pipeline.
+
+Argument `-g` asks you to name an identifier for the samples that you want to analyze together. For example, you may group the samples from the same sequencing batch, or group the samples that are at the same time point. The grouping is only used for batch processing samples up to the QA step. Any analysis after QA does not require this group identifier. 
+
+Option `--condition_descriptors` allows you to specify as many descriptions of your experiment design as you may need. By default, the descriptors are `TREATMENT` and `TIME_POINT`. If you have a different set of descriptors, use this format `--condition_descriptors xxx,yyy,...`, e.g. `--condition_descriptors TIME_POINT,GROWTH_MEDIA,OXYGEN_LEVEL`.
 
 ```
-python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <groupID> [--condition_descriptors xxx]
+python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<metadata>.xlsx -g <groupID> [--condition_descriptors xxx,yyy,...]
 ```
 
 ***
@@ -57,7 +61,7 @@ Now review the output QA file. If there are samples with inefficiently gene muta
 
 #### ii. Manually audit sample quality
 	
-Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, either set it to 1 as what auto audit marks or leave it blank.
+Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, record 1 to accept the issue spotted by auto audit.
 
 #### iii. Update audit of sample summary
 
