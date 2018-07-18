@@ -62,12 +62,12 @@ GENOTYPE, REPLICATE, SAMPLE | As described above
 
 Column | Description
 --- | ---
-TOTAL_READS | Total read count
-ALIGN_PCT | Percentage of uniquely aligned reads
-MUT_FOW | Efficiency of gene perturbation
-<MARKER_FOM> | Efficiency of the replaced drug-marker gene
-<COV_MED_REPIDs> | Replicate concordance of each combination of replicates, e.g. if you have replicates 1,2,3, there will be COV_MED_REP123, COV_MED_REP12, COV_MED_REP13, COV_MED_REP23. 
-STATUS | Status score to summarize QA metrics according to `qc_config.yaml`
+TOTAL_READS | Total read count. A low read count will be flagged.
+ALIGN_PCT | Ppercentage of uniquely aligned reads. A low alignment percentage will be flagged.
+MUT_FOW | Efficiency of gene perturbation. The value is the ratio of the mutant gene' expression level in a mutant sample over the same gene's expression level in the control sample(s). In the case of multiple mutants, the values are in the same order as the `GENOTYPE` and delimited by ",". A large ratio for knockout mutant or a small ratio for over-expression will be flagged.
+<MARKER_FOM> | If available, efficiency of the drug-marker insertion to the knockout gene. The value is the ratio of marker's expression level in a mutant sample over the median of the marker's expression levels in all mutant samples (that use the same marker). Any value deviates much from 1 will be flagged.
+<COV_MED_REPIDs> | Concordance of each combination of replicates, e.g. if you have replicates 1,2,3, concordances of all combinations `COV_MED_REP123`, `COV_MED_REP12`, `COV_MED_REP13`, `COV_MED_REP23` are considered. We first calculate Coefficient of variation (CoV) of each gene among the replicates, and then, use the median of CoVs to reflect the concordance. 
+STATUS | Summarized QA metrics (in bit format) according to qc_config.yaml into a single value.
 
 **Sample audits**:
 
