@@ -13,7 +13,7 @@ i. Make a subdirectory `sequence/run_<#>_samples/` for the batch. Make soft link
 
 ii. **[Optional]** Update the thresholds for sample QC in configure file `tools/qc_config.yaml`.
 
-iii. This module uses [metadata sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#1-metadata-files) to sift low-quality sample before alignment and update [sample summary sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#2-sample-summary). The output sample summary sheet is the central repository for tracking the samples, experiment annotation, and QC status as they are processed through this pipeline.
+iii. This module uses [metadata sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#1-metadata-files) to sift low-quality sample before alignment and update [sample summary sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#2-sample-summary). Its output sample summary sheet is the central repository for tracking the samples, experiment annotation, and QC status as they are processed through this pipeline.
 
 Argument `-g` asks you to name an identifier for the samples that you want to analyze together. For example, you may group the samples from the same sequencing batch, or group the samples that are at the same time point. The grouping is only used for batch processing samples up to the QA step. Any analysis after QA does not require this group identifier. 
 
@@ -27,7 +27,7 @@ python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<met
 
 ### 2. Reads alignment and gene expression quantification
 
-This is the bottleneck module. So we build the SLURM job script and submit it for distributed processing. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). If strand-specific or non-strand-specific library prep protocol is know, use argument `--stranded` and choose from `yes`,`no`,`reverse` (default to `no`) for HTSeq reads count. Finally, user may opt to receive email notification when the job fails or completes.
+This is the computation heavy (bottleneck) module. So we build the SLURM job script and submit it for distributed processing. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). If strand-specific or non-strand-specific library prep protocol is know, use argument `--stranded` and choose from `yes`,`no`,`reverse` (default to `no`) for HTSeq reads count. Finally, user may opt to receive email notification when the job fails or completes.
 	
 ```
 python tools/build_reads_processing.py -s metadata/sample_summary.xlsx -g <groupID> -i <genome>.nix -r <gene_annotation>.gtf --stranded <yes/no/reverse> -o job_scripts/<readsproc_job>.sbatch --mail_user <email_address>
@@ -51,19 +51,28 @@ Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matr
 
 #### i. Assess the quality of each sample 
 
-The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be tab delimited, if more than one marker is used.
+This module assesses sample quality and produces a [sample quality sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality). The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be "," delimited if more than one marker is used.
 	
 ```
-python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx]
+python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx,yyy,...]
 ```
 
-Now review the output QA file. If there are samples with inefficiently gene mutation (column MUT_FOW), run  **step iv** in this section to visualize IGV snapshots.
+Now, review the QA metrics in the sample quality sheet. 
+
+* `TOTAL_READS` is the total read count. A low read count will be flagged.
+* `ALIGN_PCT` is the percentage of uniquely aligned reads. A low alignment percentage will be flagged.
+* `MUT_FOW` indicates the efficiency of gene perturbation. The value is the ratio of the mutant gene' expression level in a mutant sample over the same gene's expression level in the control sample(s). In the case of multiple mutants, the values are in the same order as the `GENOTYPE` and delimited by ",". A large ratio for knockout mutant or a small ratio for over-expression will be flagged.
+* `<MARKER_FOM>`, if available, indicates the efficiency of the drug-marker insertion to the knockout gene. The value is the ratio of marker's expression level in a mutant sample over the median of the marker's expression levels in all mutant samples (that use the same marker). Any value deviates much from 1 will be flagged.
+* `<COV_MED_REPIDs>` indicates the concordance of each combination of replicates, e.g. if you have replicates 1,2,3, concordances of all combinations `COV_MED_REP123`, `COV_MED_REP12`, `COV_MED_REP13`, `COV_MED_REP23` are considered. We first calculate Coefficient of variation (CoV) of each gene among the replicates, and then, use the median of CoVs to reflect the concordance.
+* `STATUS` summarizes QA metrics (in bit format) according to qc_config.yaml into a single value.
+
+If there are samples with inefficiently gene mutation (column `MUT_FOW`), run  **step iv** in this section to visualize IGV snapshots.
 
 #### ii. Manually audit sample quality
 	
 Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, record 1 to accept the issue spotted by auto audit.
 
-#### iii. Update audit of sample summary
+#### iii. Update audit of [sample summary](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#2-sample-summary)
 
 ```
 python tools/update_audit.py -q reports/sample_quality.group_<groupID>.xlsx -g <groupID> -s metadata/sample_summary.xlsx 
@@ -101,9 +110,9 @@ Rscript tools/make_saturation_curve.r -i <count_matrix>.csv -k 0 -o reports/satu
 
 ### 5. Differential expression  
 	
-This module run differential expression (DE) analysis of each sample contrast group in your design table. First, build the design table by running the following code or make your the design table for your own purpose.
+This module run differential expression (DE) analysis of each sample contrast group in your [design table](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#4-design-table). First, build the design table by running the following code or make your the design table for your own purpose.
 ```
-python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d diffexpr/design_table.group_<groupID>.xlsx -w BY4741 [--condition_descriptors XXX]
+python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d diffexpr/design_table.group_<groupID>.xlsx -w <wildtype> [--condition_descriptors xxx,yyy,...]
 ```
 
 Then, run the analysis script. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
