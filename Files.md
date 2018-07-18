@@ -1,6 +1,6 @@
 ### 1. Metadata files
 	
-Each metadata file contains experimental and sequencing information about each sample. 
+Each metadata file records the information of specific experiment and sequencing run associated to each sample. 
 
 Column | Description
 --- | ---
@@ -32,6 +32,8 @@ AUTO_AUDIT, MANUAL_AUDIT, USER, NOTES | Sample audit. See QA columns of [sample 
 
 ### 3. Sample quality
 
+Sample quality sheet is output by QA step. It records QA metrics and audit. Manual review is required to update the audit before proceeding downstream analysis.
+
 Column | Description
 --- | ---
 GENOTYPE, REPLICATE, SAMPLE | See above [sample summary sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#2-sample-summary).
@@ -47,6 +49,8 @@ USER | Name of the reviewer.
 NOTES | Note the reason to accept or reject the AUTO_AUDIT.
 
 ### 4. Design table
+
+Design table records the sample contrast group for running differential expression analysis. 
 
 Column | Description
 --- | ---
