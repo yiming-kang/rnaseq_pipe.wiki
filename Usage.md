@@ -27,10 +27,14 @@ python tools/prepare_samples.py -s metadata/sample_summary.xlsx -m metadata/<met
 
 ### 2. Reads alignment and gene expression quantification
 
-This is the computation heavy (bottleneck) module. So we build the SLURM job script and submit it for distributed processing. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). If strand-specific or non-strand-specific library prep protocol is know, use argument `--stranded` and choose from `yes`,`no`,`reverse` (default to `no`) for HTSeq reads count. Finally, user may opt to receive email notification when the job fails or completes.
+This is the computation heavy (bottleneck) module. So we build the SLURM job script and submit it for distributed processing. Each job requires 8 CPUs and 24GB of memory. It allows 32 jobs at maximum running in parallel, depending on the available resources (e.g. CPUs and memories). 
+
+If strand-specific or non-strand-specific library prep protocol is know, use argument `--stranded` and choose from `yes`,`no`,`reverse` (default to `no`) for HTSeq reads count. **Brent lab's current protocol uses a NEB library prep kit, so set it to `reverse`**. 
+
+You may also opt to receive email notification of the failure/completion status.
 	
 ```
-python tools/build_reads_processing.py -s metadata/sample_summary.xlsx -g <groupID> -i <genome>.nix -r <gene_annotation>.gtf --stranded <yes/no/reverse> -o job_scripts/<readsproc_job>.sbatch --mail_user <email_address>
+python tools/build_reads_processing.py -s metadata/sample_summary.xlsx -g <groupID> -i <genome>.nix -r <gene_annotation>.gtf --stranded <yes/no/reverse> -o job_scripts/<readsproc_job>.sbatch [--mail_user <email_address>]
 sbatch job_scripts/<readsproc_job>.sbatch
 ```
 
@@ -38,11 +42,13 @@ sbatch job_scripts/<readsproc_job>.sbatch
 
 ### 3. Normalize count matrix
 
-This module builds count matrix of gene expression levels for your analysis group, and uses DESeq2 normalization method to estimate size factor of each sample, then normalizes the count matrix. There are two types count data processed: (1) reads count on CDS (excluding UTRs), which is only used for sample QA, e.g. assessing efficiency of gene mutation; (2) read count on exon, which should be used for DE analysis.  
+This module first compiles read counts from all samples in the same analysis group into a count matrix. Then it uses DESeq2 normalization method that estimates a size factor of each sample to normalize the count matrix. 
+
+If both CDS and exon annotations available in gtf/gff file, read counts of both are processed: (1) reads count on CDS (excluding UTRs), which is only used for sample QA, e.g. assessing efficiency of gene mutation; (2) read count on exon, which should be used for DE analysis. Otherwise, read count based only on gene annotation is processed. 
 	
 ```
-python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/cds_count_matrix.group_<groupID>.csv -l <gene_list>
-Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matrix.group_<groupID>.csv -o expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv
+python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -l <gene_list>
+Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -o expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv
 ```
 
 ***
@@ -54,7 +60,7 @@ Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/cds_count_matr
 This module assesses sample quality and produces a [sample quality sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality). The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be "," delimited if more than one marker is used.
 	
 ```
-python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_cds_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx,yyy,...]
+python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx,yyy,...]
 ```
 
 Now, review the QA metrics in the sample quality sheet. 
@@ -118,5 +124,5 @@ python tools/prepare_de_table.py -s metadata/sample_summary.xlsx -g <groupID> -d
 Then, run the analysis script. The available `<de_module>` are `deseq2` and `edger`, which are both count-based DE tools. The analysis will run on samples sifted by the combined AUTO_AUDIT and MANUAL_AUDIT in QA, if at least one sample is usable in both sub-groups, e.g. in comparison of single mutant to wildtype, we need both mutant and wildtype sub-groups have at least one sample.
 
 ```
-Rscript tools/run_DE.r -m <de_module> -d diffexpr/design_table.group_<groupID>.xlsx -q reports/sample_quality.group_<groupID>.xlsx -c expression/htseq_count_matrix/exon_count_matrix.group_<groupID>.csv -o diffexpr/<de_module>/group_<groupID>/
+Rscript tools/run_DE.r -m <de_module> -d diffexpr/design_table.group_<groupID>.xlsx -s metadata/sample_summary.xlsx -c expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -o diffexpr/<de_module>/group_<groupID>/
 ```
