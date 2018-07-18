@@ -11,8 +11,7 @@ LIBRARY | Date of library preparation.
 INDEX | Sequencing index that is unique to each sample with a batch, e.g. `CTGGTGG`.
 RUN_NUMBER | Run identification number of a batch. INDEX and RUN_NUMBER works together for locating the fastq file of a sample.
 <EXPERIMENT_DESCRIPTORS> | Those are flexible columns that allow you to specify as many descriptions of your experiment design as you may need. By default, the descriptors are TREATMENT and TIME_POINT. If you have a different set of descriptors, makes arbitrary number of columns, e.g. TIME_POINT,GROWTH_MEDIA,OXYGEN_LEVEL.
-BA | [Optional]
-TAPESTATION | [Optional]
+BA, TAPESTATION | [Optional] Bioanalyzer and TapeStation traces reflect the concentration of RNAs (nM).
 SPIKIN_READS | [Optional] Spik-in control reads.
 SAMPLE_READS | [Optional] Total reads of the full sequencing run.
 
