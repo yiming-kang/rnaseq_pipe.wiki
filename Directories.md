@@ -2,6 +2,8 @@
 
 The directories in master layer can be categorized into **[data](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#data)**, **[code](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#code)**, and **[module](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#module)**. **Data** includes genomic data, sequencing reads, and sample metadata. **Code** includes backbone code as well as SLURM job scripts generated for pipeline modules. **Module** includes reads alignment, expression quantification, differential expression analysis, and quality assessment. Under each pipeline module, a sample has its naming prefix as `<genotype-sampleID>`. 
 
+***
+
 #### Data 
 - `<genome>` contains genome sequence, gene annotation, and gene list
 ```
