@@ -63,7 +63,7 @@ This module assesses sample quality and produces a [sample quality sheet](https:
 python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx,yyy,...]
 ```
 
-Now, review the QA metrics in the sample quality sheet. 
+Now, review the QA metrics in the [sample quality sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality). 
 
 * `TOTAL_READS` is the total read count. A low read count will be flagged.
 * `ALIGN_PCT` is the percentage of uniquely aligned reads. A low alignment percentage will be flagged.
@@ -74,11 +74,13 @@ Now, review the QA metrics in the sample quality sheet.
 
 If there are samples with inefficiently gene mutation (column `MUT_FOW`), run  **step iv** in this section to visualize IGV snapshots.
 
-#### ii. Manually audit sample quality
+#### ii. Manually audit sample quality 
 	
-Review the QA file `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, record 1 to accept the issue spotted by auto audit.
+Review the [sample quality file](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality) `reports/sample_quality.group_<groupID>.xlsx`. If you decide to rescue the sample, record 0 in column MANUAL_AUDIT for the corresponding sample, put your name in USER and your reason of the rescue decision; otherwise, record 1 to accept the issue spotted by auto audit.
 
-#### iii. Update audit of [sample summary](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#2-sample-summary)
+#### iii. Update audit of sample summary
+
+The sample summary sheet is updated based on the reviewed QA audit. 
 
 ```
 python tools/update_audit.py -q reports/sample_quality.group_<groupID>.xlsx -g <groupID> -s metadata/sample_summary.xlsx 
