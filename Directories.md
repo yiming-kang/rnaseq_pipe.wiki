@@ -1,6 +1,6 @@
 ### Directory hierarchy
 
-The directories in master layer can be categorized into **[data](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#data)**, **[code](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#code)**, and **[module](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#module)**. **Data** includes genomic data, sequencing reads, and sample metadata. **Code** includes backbone code as well as SLURM job scripts generated for pipeline modules. **Module** includes reads alignment, expression quantification, differential expression analysis, and quality assessment. Under each pipeline module, a sample has its naming prefix as `<genotype-sampleID>`. 
+The directories in master layer can be categorized into **[data](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#data)**, **[code](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#code)**, and **[module](https://github.com/yiming-kang/rnaseq_pipe/wiki/Directories/#module)**. **Data** includes genomic data, sequencing reads, and sample metadata. **Code** includes backbone code as well as SLURM job scripts generated for pipeline modules. **Module** includes reads alignment, expression quantification, differential expression analysis, and quality assessment. The child layer of pipeline module is the tools used (this allows the flexible change in the flavor of alternative tools); the grandchild layer is the sample with a prefix `<genotype-sampleID>`. 
 
 ***
 
