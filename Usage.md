@@ -57,10 +57,12 @@ Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/<annot_type>_c
 
 #### i. Assess the quality of each sample 
 
-This module assesses sample quality and produces a [sample quality sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality). The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be "," delimited if more than one marker is used.
+This module assesses sample quality and produces a [sample quality sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality). The status (in bit form) summarizes the overall quality of each sample. The encoding of the corresponding metric is stored in `tools/qc_config.yaml`. `<markger_genes>` should be "," delimited if more than one marker is used
+
+Use option `--condition_descriptors` to specify your experiment design as you previously did in [Data preparation](#1-data-preparation-and-pre-alignment-qc). Set flag `--descriptors_specific_fow` to find the wildtype samples that match the condition descriptors of the mutant sample when calcualting the fold change over wildtype (FOW).
 	
 ```
-python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx,yyy,...]
+python tools/assess_quality.py -s metadata/sample_summary.xlsx -g <groupID> -r <max_replicate_#> -w <wildtype> -l <gene_list> -m <marker_genes> -c expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv -o reports/sample_quality.group_<groupID>.xlsx [--condition_descriptors xxx,yyy,... --descriptors_specific_fow]
 ```
 
 Now, review the QA metrics in the [sample quality sheet](https://github.com/yiming-kang/rnaseq_pipe/wiki/Files#3-sample-quality). 
@@ -103,7 +105,7 @@ sbatch job_scripts/igv_snapshot.sbatch
 Zoom in to the sub- expression matrix. It makes queries on metadata features and genes of interest from the user, and prints the output sub-matrix (which can be optionally saved to a csv file).
 
 ```
-python tools/query_expr_matrix.py -s metadata/sample_summary.xlsx -e expression/htseq_count_matrix/<normalized_expr_matrix>.csv [-o <output_expr_matrix>.csv] 
+python tools/query_expr_matrix.py -s metadata/sample_summary.xlsx -e expression/htseq_count_matrix/<normalized_expr_matrix>.csv [--condition_descriptors xxx,yyy,... -o <output_expr_matrix>.csv] 
 ```
 
 #### vi. [Optional] Make saturation plots for samples grouped by genotype
