@@ -44,10 +44,10 @@ sbatch job_scripts/<readsproc_job>.sbatch
 
 This module first compiles read counts from all samples in the same analysis group into a count matrix. Then it uses DESeq2 normalization method that estimates a size factor of each sample to normalize the count matrix. 
 
-If both CDS and exon annotations available in gtf/gff file, read counts of both are processed: (1) reads count on CDS (excluding UTRs), which is only used for sample QA, e.g. assessing efficiency of gene mutation; (2) read count on exon, which should be used for DE analysis. Otherwise, read count based only on gene annotation is processed. 
+Read counts are processed depending on the annotated feature types (e.g. CDS, exon) available in gtf/gff file. The usage of the different feature types is: (1) CDS-based read counts for sample QA, e.g. assessing efficiency of gene mutation; (2) exon-based read counts for DE analysis. By default, CDS is required. If other features other than CDS will be used, set optional argument as `--feature_types CDS,exon` for example.
 	
 ```
-python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -l <gene_list>
+python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -l <gene_list> --feature_types <feature_types>
 Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -o expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv
 ```
 
