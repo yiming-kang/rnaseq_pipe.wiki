@@ -47,7 +47,7 @@ This module first compiles read counts from all samples in the same analysis gro
 Read counts are processed depending on the annotated feature types (e.g. CDS, exon) available in gtf/gff file. The usage of the different feature types is: (1) CDS-based read counts for sample QA, e.g. assessing efficiency of gene mutation; (2) exon-based read counts for DE analysis. By default, CDS is required. If other features other than CDS will be used, set optional argument as `--feature_types CDS,exon` for example.
 	
 ```
-python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -l <gene_list> --feature_types <feature_types>
+python tools/prep_htseq_counts.py -i job_scripts/lookup_files/group_<groupID>.expr.txt -o expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -l <gene_list>
 Rscript tools/normalize_counts.r -i expression/htseq_count_matrix/<annot_type>_count_matrix.group_<groupID>.csv -o expression/htseq_count_matrix/normalized_<annot_type>_count_matrix.group_<groupID>.csv
 ```
 
