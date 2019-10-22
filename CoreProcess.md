@@ -12,9 +12,9 @@ python3 rnaseq_pipe_wrapper.py -f <Directory_path_to_fastqs> -i <Genome_index_fi
 
 For the example of working with fastq files in yeast (S288C):
 ```
-python3 rnaseq_pipe_wrapper.py -f sequence/run_4019_samples/ -i S288C/S288C_R64.nix -s reversed
+python3 rnaseq_pipe_wrapper.py -f sequence/run_4019_samples/ -i S288C/S288C_R64.nix -s reversed [--align_only]
 ```
-where genome file can be found [here](https://github.com/yiming-kang/rnaseq_pipe/blob/master/genome_files/S288C.zip).
+where genome file can be found [here](https://github.com/yiming-kang/rnaseq_pipe/blob/master/genome_files/S288C.zip). Set `--align_only` for DNA sequencing.
 
 ### Detailed usage
 For help, do `python3 rnaseq_pipe_wrapper.py -h`.
