@@ -24,7 +24,7 @@ usage: rnaseq_pipe_wrapper.py [-h] -f FASTQ_PATH -i GENOME_INDEX_FILE -s
                               [--gene_annotation_file GENE_ANNOTATION_FILE]
                               [--annotation_feature_type ANNOTATION_FEATURE_TYPE]
                               [--output_path OUTPUT_PATH]
-                              [--user_email USER_EMAIL]
+                              [--user_email USER_EMAIL] [--align_only]
 
 This script generates sbatch script and submits sbatch job.
 
@@ -55,4 +55,5 @@ optional arguments:
                         same directory as the input fastq files.
   --user_email USER_EMAIL
                         [Optional] Email for job status notification.
+  --align_only          [Optional] Set this flag to only align reads.
 ```
