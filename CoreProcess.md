@@ -16,8 +16,13 @@ python3 rnaseq_pipe_wrapper.py -f sequence/run_4019_samples/ -i S288C/S288C_R64.
 ```
 where genome file can be found [here](https://github.com/yiming-kang/rnaseq_pipe/blob/master/genome_files/S288C.zip). Set `--align_only` for DNA sequencing.
 
+To compile results for quick quality check, do
+```
+python3 rnaseq_pipe_summarizer.py --align_path <Directory_of_novoalgin_log> --count_path <Directory_of_read_count_files> --output_csv <File_path_of_compiled_summary>
+```
+
 ### Detailed usage
-For help, do `python3 rnaseq_pipe_wrapper.py -h`.
+Pipeline wrapper for reads processing.
 ```
 usage: rnaseq_pipe_wrapper.py [-h] -f FASTQ_PATH -i GENOME_INDEX_FILE -s
                               STRANDNESS
@@ -56,4 +61,23 @@ optional arguments:
   --user_email USER_EMAIL
                         [Optional] Email for job status notification.
   --align_only          [Optional] Set this flag to only align reads.
+```
+Summarizer for compiling results. 
+```
+usage: rnaseq_pipe_summarizer.py [-h] [--align_path ALIGN_PATH]
+                                 [--count_path COUNT_PATH]
+                                 [--output_csv OUTPUT_CSV]
+
+This script summarizes the output from pipeline wrapper.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --align_path ALIGN_PATH
+                        Directory for alginment log files. This currently only
+                        works for Novoalign output.
+  --count_path COUNT_PATH
+                        Directory for gene read count files. This currently
+                        only works for HT-Seq output.
+  --output_csv OUTPUT_CSV
+                        File path for the pipeline summary.
 ```
